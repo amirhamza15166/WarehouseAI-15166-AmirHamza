@@ -1,0 +1,461 @@
+{
+  "seed_S": 166,
+  "training_seeds": [
+    166,
+    167,
+    168
+  ],
+  "random_small": {
+    "episodes": 100,
+    "success_rate": 7.0,
+    "mean_steps": 97.87,
+    "collisions_per_episode": 35.47,
+    "mean_return": -233.99,
+    "pickup_rate": 39.0,
+    "battery_failure_rate": 0.0,
+    "timeout_rate": 93.0
+  },
+  "random_large": {
+    "episodes": 100,
+    "success_rate": 3.0,
+    "mean_steps": 58.29,
+    "collisions_per_episode": 14.53,
+    "mean_return": -130.77,
+    "pickup_rate": 18.0,
+    "battery_failure_rate": 95.0,
+    "timeout_rate": 2.0
+  },
+  "qlearning": {
+    "per_seed": [
+      {
+        "seed": 166,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 12.0,
+        "collisions_per_episode": 0.0,
+        "mean_return": 20.0,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 167,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 12.0,
+        "collisions_per_episode": 0.0,
+        "mean_return": 20.0,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 168,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 12.0,
+        "collisions_per_episode": 0.0,
+        "mean_return": 20.0,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      }
+    ],
+    "success_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "mean_steps": {
+      "mean": 12.0,
+      "std": 0.0
+    },
+    "collisions_per_episode": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_return": {
+      "mean": 20.0,
+      "std": 0.0
+    },
+    "pickup_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "battery_failure_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "timeout_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "dqn": {
+    "per_seed": [
+      {
+        "seed": 166,
+        "validation": {
+          "episode": 4500,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 16.14,
+          "collisions_per_episode": 0.0,
+          "mean_return": 15.86,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.36,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.64,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 167,
+        "validation": {
+          "episode": 5000,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 15.5,
+          "collisions_per_episode": 0.0,
+          "mean_return": 16.5,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.4,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.6,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 168,
+        "validation": {
+          "episode": 5500,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 14.74,
+          "collisions_per_episode": 0.0,
+          "mean_return": 17.26,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.92,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.08,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      }
+    ],
+    "success_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "mean_steps": {
+      "mean": 14.56,
+      "std": 0.31
+    },
+    "collisions_per_episode": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_return": {
+      "mean": 17.44,
+      "std": 0.31
+    },
+    "pickup_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "battery_failure_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "timeout_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "double_dqn": {
+    "per_seed": [
+      {
+        "seed": 166,
+        "validation": {
+          "episode": 5000,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 14.74,
+          "collisions_per_episode": 0.0,
+          "mean_return": 17.26,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.64,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.36,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 167,
+        "validation": {
+          "episode": 4000,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 15.98,
+          "collisions_per_episode": 0.0,
+          "mean_return": 16.02,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.36,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.64,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 168,
+        "validation": {
+          "episode": 5500,
+          "episodes": 50,
+          "success_rate": 100.0,
+          "mean_steps": 15.5,
+          "collisions_per_episode": 0.0,
+          "mean_return": 16.5,
+          "pickup_rate": 100.0,
+          "battery_failure_rate": 0.0,
+          "timeout_rate": 0.0
+        },
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.6,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.4,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      }
+    ],
+    "success_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "mean_steps": {
+      "mean": 14.53,
+      "std": 0.15
+    },
+    "collisions_per_episode": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_return": {
+      "mean": 17.47,
+      "std": 0.15
+    },
+    "pickup_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "battery_failure_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "timeout_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "reward_ablation_pickup0": {
+    "per_seed": [
+      {
+        "seed": 166,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.64,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.36,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 167,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.42,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.58,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      },
+      {
+        "seed": 168,
+        "episodes": 100,
+        "success_rate": 100.0,
+        "mean_steps": 14.5,
+        "collisions_per_episode": 0.0,
+        "mean_return": 17.5,
+        "pickup_rate": 100.0,
+        "battery_failure_rate": 0.0,
+        "timeout_rate": 0.0
+      }
+    ],
+    "success_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "mean_steps": {
+      "mean": 14.52,
+      "std": 0.11
+    },
+    "collisions_per_episode": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "mean_return": {
+      "mean": 17.48,
+      "std": 0.11
+    },
+    "pickup_rate": {
+      "mean": 100.0,
+      "std": 0.0
+    },
+    "battery_failure_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "timeout_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    }
+  },
+  "state_ablation_baseline8": {
+    "per_seed": [
+      {
+        "seed": 166,
+        "episodes": 100,
+        "success_rate": 17.0,
+        "mean_steps": 49.31,
+        "collisions_per_episode": 15.95,
+        "mean_return": -118.79,
+        "pickup_rate": 45.0,
+        "battery_failure_rate": 80.0,
+        "timeout_rate": 3.0
+      },
+      {
+        "seed": 167,
+        "episodes": 100,
+        "success_rate": 23.0,
+        "mean_steps": 45.25,
+        "collisions_per_episode": 10.71,
+        "mean_return": -91.65,
+        "pickup_rate": 46.0,
+        "battery_failure_rate": 75.0,
+        "timeout_rate": 2.0
+      },
+      {
+        "seed": 168,
+        "episodes": 100,
+        "success_rate": 15.0,
+        "mean_steps": 48.66,
+        "collisions_per_episode": 15.79,
+        "mean_return": -119.57,
+        "pickup_rate": 32.0,
+        "battery_failure_rate": 82.0,
+        "timeout_rate": 3.0
+      }
+    ],
+    "success_rate": {
+      "mean": 18.33,
+      "std": 4.16
+    },
+    "mean_steps": {
+      "mean": 47.74,
+      "std": 2.18
+    },
+    "collisions_per_episode": {
+      "mean": 14.15,
+      "std": 2.98
+    },
+    "mean_return": {
+      "mean": -110.0,
+      "std": 15.9
+    },
+    "pickup_rate": {
+      "mean": 41.0,
+      "std": 7.81
+    },
+    "battery_failure_rate": {
+      "mean": 79.0,
+      "std": 3.61
+    },
+    "timeout_rate": {
+      "mean": 2.67,
+      "std": 0.58
+    }
+  },
+  "best_model": {
+    "algorithm": "dqn",
+    "seed": 168
+  },
+  "stress_test": {
+    "extra_shelves": [
+      [
+        1,
+        8
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "paired_scenarios": 100,
+    "original": {
+      "episodes": 100,
+      "success_rate": 100.0,
+      "mean_steps": 14.56,
+      "collisions_per_episode": 0.0,
+      "mean_return": 17.44,
+      "pickup_rate": 100.0,
+      "battery_failure_rate": 0.0,
+      "timeout_rate": 0.0
+    },
+    "stress": {
+      "episodes": 100,
+      "success_rate": 79.0,
+      "mean_steps": 22.7,
+      "collisions_per_episode": 0.76,
+      "mean_return": -2.79,
+      "pickup_rate": 93.0,
+      "battery_failure_rate": 21.0,
+      "timeout_rate": 0.0
+    },
+    "success_drop_points": 21.0
+  }
+}
