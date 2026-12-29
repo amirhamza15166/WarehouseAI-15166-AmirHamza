@@ -1,0 +1,12 @@
+# WarehouseAI - CSC-342(L) Major Assignment (AMIR HAMZA, 15166)
+# Python 3.10+ recommended. KERAS_BACKEND=numpy is set automatically by
+# run_demo.py / run_all.py, so no TensorFlow install is required; the
+# saved models/best_model.keras also loads under a TensorFlow backend.
+numpy>=1.26
+gymnasium>=0.29
+matplotlib>=3.8
+pillow>=10
+keras>=3.3
+jax>=0.4
+reportlab>=4.0
+pytest>=8.0

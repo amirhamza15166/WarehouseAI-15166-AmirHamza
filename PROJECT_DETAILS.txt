@@ -1,0 +1,258 @@
+====================================================================
+WarehouseAI - Smart Warehouse Delivery Robot
+ALL PROJECT DETAILS (read this first)
+====================================================================
+
+Student:            AMIR HAMZA
+Student ID:   15166
+Course:             Artificial Neural Networks & Deep Learning
+                    CSC-342(L), CLO-4
+Assignment:         Major Semester Assignment (10 marks, individual)
+Institution:        City University of Science and Information
+                    Technology, Peshawar
+Instructor:         Muhammad Salman, Lab Engineer
+Layout seed S:      166  (last three digits of registration number)
+Training seeds:     166, 167, 168
+Best model:         DQN, seed 168  (selected on validation, before testing)
+
+--------------------------------------------------------------------
+HOW TO SEE IT WORKING (1 minute, no installation)
+--------------------------------------------------------------------
+1. Open  dashboard.html  in any browser (works offline).
+   Press "Run mission" - the real trained model drives the robot.
+   Try: move pickup / move drop-off (click a free cell),
+        +3 shelves stress toggle, small warehouse (Q-Learning),
+        agent selector (DQN / Double DQN, seeds 166/167/168).
+2. Watch  animation/warehouseai_demo.gif
+   (3 deliveries + 1 clearly labelled stress-layout failure).
+3. Read   report/WarehouseAI_Report_15166_AMIR_HAMZA.pdf  (6 pages).
+
+--------------------------------------------------------------------
+MEASURED RESULTS - held-out test set, 100 greedy episodes per agent
+Validation bank seed 1166 (checkpoint selection),
+test bank seed 2166 (final numbers, never used in training).
+Deep agents: mean ± standard deviation over training seeds 166-168.
+--------------------------------------------------------------------
+Method                          Warehouse  Success %    Steps  Coll/ep
+Random agent                    Small        7.0        97.9   35.47
+Q-Learning                      Small      100.0 ± 0.0   12.0    0.00
+Random agent                    Large        3.0        58.3   14.53
+DQN                             Large      100.0 ± 0.0   14.6    0.00
+Double DQN                      Large      100.0 ± 0.0   14.5    0.00
+Best model, 3 new shelves       Large       79.0        22.7    0.76
+
+Controlled experiments (one change at a time):
+- Reward ablation (pickup reward +10 -> 0, Double DQN, 3 seeds):
+  100.0% success, 14.5 mean steps, 0.00 collisions/episode.
+- State ablation (enhanced 21 features -> baseline 8, Double DQN):
+  18.3 ± 4.2% success, 47.7 mean steps, 14.15 collisions/episode.
+- Paired stress test (same 100 scenarios, best model frozen):
+  original layout 100.0% -> +3 shelves 79.0%  (drop of 21.0 points).
+  Extra shelves at (1,8), (5,1), (5,5). No retraining.
+- Analysis in the report: 305 words (limit 400).
+
+Raw evidence for every number: results/data/ (per-episode CSV files
+and final_results.json). Nothing in the report/dashboard is typed
+in by hand; all values are generated from these files.
+
+--------------------------------------------------------------------
+ENVIRONMENT (Stage 1 - 2 marks)
+--------------------------------------------------------------------
+Custom class WarehouseEnv inheriting gymnasium.Env
+(src/warehouse_env.py), implementing reset(), step(), render().
+Both warehouse sizes pass Gymnasium's check_env test.
+
+Small warehouse:  6x6 grid, 5 shelves, fixed pickup (5,0) and
+  drop-off (5,5), robot start (0,0), no battery, 100-step limit,
+  state = (robot x, robot y, carrying flag).
+Large warehouse:  10x10 grid, 15 shelves, random pickup/drop-off
+  every episode, battery starts at 1.0 and falls 0.02 per step,
+  one charger at (0,8) refills it, 200-step limit,
+  state = 8 normalised values (robot, pickup, drop-off x/y,
+  battery, carrying).
+Actions: Up, Down, Left, Right.
+Rewards REPLACE the -1 step reward:
+  step -1 | wall/shelf collision -5 (robot stays in place) |
+  pickup +10 | delivery +20 (episode ends) |
+  battery empty -20 (episode ends).
+Shelves are placed with seed S=166; a BFS check rejects any layout
+where a free cell is unreachable, so pickup, drop-off and charger
+are always reachable. Simultaneous-event convention (documented):
+move -> battery deduction -> charger refill -> battery-empty
+check -> pickup/delivery -> step-limit truncation.
+
+Seed-166 shelf layouts:
+  Small (5):  (0,2) (1,0) (1,5) (3,4) (4,3)
+  Large (15): (0,5) (1,6) (2,3) (2,4) (3,0) (3,7) (3,9) (4,1)
+              (4,4) (6,2) (6,4) (6,5) (7,9) (8,9) (9,5)
+
+--------------------------------------------------------------------
+Q-LEARNING (Stage 2 - 2 marks)
+--------------------------------------------------------------------
+Own NumPy implementation (src/agents.py):
+  Q(s,a) <- Q(s,a) + alpha [ r + gamma * max Q(s',a') - Q(s,a) ]
+  alpha = 0.1, gamma = 0.99, epsilon-greedy 1.0 -> 0.05
+  (x0.995 per episode), 5,000 training episodes per seed,
+  no bootstrapping from terminal states.
+Result: 100% success over 100 greedy episodes, 12 steps,
+0 collisions, return +20 (optimal).
+Learning curve: results/plots/qlearning_curve.png
+Policy maps (before/after pickup): results/plots/qlearning_policy.png
+Saved table: models/q_table.npy  (shape 6x6x2x4)
+Q-table size calculation:
+  Small: 6 x 6 x 2 x 4 = 288 Q-values.
+  Large: 100 x 100 x 100 x 51 battery levels x 2 x 4
+       = 408,000,000 Q-values (~1.63 GB at float32), and almost
+       all states would never be visited - hence a neural network.
+
+--------------------------------------------------------------------
+DQN AND DOUBLE DQN (Stage 3 - 3 marks)
+--------------------------------------------------------------------
+Shared implementation; the ONLY difference is the Bellman target:
+  DQN:        r + gamma * max_a Q_target(s', a)
+  Double DQN: r + gamma * Q_target(s', argmax_a Q_online(s', a))
+Network: 21 -> 128 -> 128 -> 4 (ReLU hidden, linear Q outputs).
+Experience replay: capacity 50,000, batch 64, update every
+2 environment steps after 1,000 warm-up transitions.
+Target network: copied every 500 steps.
+Loss: Huber. Optimizer: Adam, learning rate 5e-4. Gamma = 0.95.
+Exploration: epsilon 1.0 -> 0.05 linearly over first half of
+training. Reward scaling 1/10. Budget: 8,000 episodes per run.
+Gradients are explicit NumPy (easy to explain in viva); trained
+weights are exported to an identical Keras architecture:
+models/best_model.keras loads with keras.models.load_model and
+reproduces the exact same Q-values (verified).
+
+Stage-3 improvements (permitted by the brief, described + ablated):
+1. Enhanced state (21 features): the assignment's 8 normalised
+   values + signed robot->pickup, robot->drop-off,
+   robot->current-target and robot->charger offsets, Manhattan
+   distance to current target, and 4 local blocked-cell sensors
+   (Up/Down/Left/Right). Baseline-8-only training learned almost
+   nothing (see state ablation: 18.3%).
+2. Curriculum: first 25% of episodes place pickup/drop-off
+   within Manhattan distance 4, next 25% within 7, remaining
+   50% fully random. A random robot almost never earns the
+   sparse +10/+20 rewards in the full warehouse, so easy
+   missions teach the value signal first.
+
+Fair protocol: identical layout, budget and hyperparameters for
+DQN vs Double DQN; seeds 166/167/168; checkpoints selected every
+500 episodes on validation bank (seed 1166); final numbers on
+held-out test bank (seed 2166).
+
+--------------------------------------------------------------------
+EXPERIMENTS AND ANALYSIS (Stage 4 - 1.5 marks)
+--------------------------------------------------------------------
+- Reward change: pickup reward +10 -> 0, retrained Double DQN
+  (3 seeds), everything else identical. Result above.
+- Stress test: best model frozen, exactly 3 shelves added,
+  same 100 paired scenarios on both layouts. Result above.
+- Required 6-row results table: report page 4, dashboard
+  Results section, README.md, and the table in this file.
+- Analysis (failures, instability, real-warehouse readiness):
+  report page 5, 305 words.
+
+--------------------------------------------------------------------
+DEMONSTRATION AND VIVA (Stage 5 - 1.5 marks)
+--------------------------------------------------------------------
+- animation/warehouseai_demo.gif: best model (DQN seed 168)
+  completing 3 deliveries on held-out scenarios, plus the first
+  failure under the +3-shelves stress layout (no failure occurred
+  on the original layout, so the failure is labelled as stress).
+  Every frame shows episode, step, reward, battery, outcome.
+- dashboard.html: live control center with real embedded weights
+  (Q-table + all 6 deep models), Q-value decision inspector,
+  telemetry, event stream, results, training curves, policy maps,
+  movable pickup/drop-off, stress toggle. No pathfinding anywhere;
+  BFS is used only to validate layout connectivity.
+- run_demo.py: loads models/best_model.keras and runs it live.
+- VIVA_NOTES.md: 30-second summary + likely questions with answers.
+
+--------------------------------------------------------------------
+HOW TO RUN THE PYTHON PROJECT
+--------------------------------------------------------------------
+  python -m venv .venv
+  .venv\Scripts\activate          (Windows)
+  source .venv/bin/activate       (Linux/macOS)
+  pip install -r requirements.txt
+
+  python run_demo.py              live demo from best_model.keras
+  python -m pytest tests -q       12 tests incl. check_env
+  python run_all.py --quick       smoke-test full pipeline
+  python run_all.py               retrain everything (~30-60 min CPU)
+
+Individual stages:
+  python src/experiments.py --task qlearning       --seed 166
+  python src/experiments.py --task dqn             --seed 166
+  python src/experiments.py --task double_dqn      --seed 166
+  python src/experiments.py --task reward_ablation --seed 166
+  python src/experiments.py --task state_ablation  --seed 166
+  python src/experiments.py --task final_evaluation
+  python src/make_outputs.py      plots, GIF, dashboard, .keras
+  python src/make_report.py       6-page PDF report
+
+Requirements: Python 3.10+, numpy, gymnasium, matplotlib,
+pillow, keras, jax, reportlab, pytest (see requirements.txt).
+KERAS_BACKEND=numpy is set automatically; TensorFlow not required,
+but best_model.keras also loads under a TensorFlow backend.
+
+--------------------------------------------------------------------
+EVERY FILE IN THIS ZIP
+--------------------------------------------------------------------
+PROJECT_DETAILS.txt     this file - all details in one place
+README.md               overview, quick start, results, structure
+VIVA_NOTES.md           viva summary + likely Q&A
+dashboard.html          live robot control center (open in browser)
+run_demo.py             live demo loading best_model.keras
+run_all.py              rerun the complete pipeline from scratch
+requirements.txt        Python dependencies
+src/warehouse_env.py    Gymnasium environment (both warehouses)
+src/agents.py           Q-Learning, DQN, Double DQN, replay buffer,
+                        feature engineering, Keras export
+src/experiments.py      training, evaluation, ablations, stress test
+src/make_outputs.py     plots, GIF, dashboard generation
+src/dashboard_template.py  dashboard HTML/JS template
+src/make_report.py      PDF report generation
+tests/test_warehouse.py 12 tests: rules, rewards, battery/charger,
+                        Q-update by hand, DQN vs Double DQN targets,
+                        replay wrap, stress layout, sensor regression
+models/q_table.npy      saved Q-table (seed 166)
+models/q_table_seed*.npy        Q-tables for seeds 166/167/168
+models/best_model.keras best model (DQN seed 168), Keras format
+models/best_model_weights.npz   same weights in NumPy format
+models/dqn_seed*.npz            DQN weights, seeds 166/167/168
+models/double_dqn_seed*.npz     Double DQN weights, 166/167/168
+models/*_pickup0.npz            reward-ablation weights
+models/*_baseline8.npz          state-ablation weights
+report/WarehouseAI_Report_15166_AMIR_HAMZA.pdf   6-page report
+animation/warehouseai_demo.gif  demonstration animation
+animation/demo_preview.png      still frame from the GIF
+animation/demo_meta.json        GIF model/deliveries/failure info
+results/plots/layouts.png               seed-166 warehouse layouts
+results/plots/qlearning_curve.png       Q-Learning learning curve
+results/plots/qlearning_policy.png      policy before/after pickup
+results/plots/dqn_vs_double_dqn.png     validation curves, 3 seeds
+results/plots/results_summary.png       required results chart
+results/plots/ablations_stress.png      controlled experiments chart
+results/data/final_results.json         all final metrics
+results/data/layouts.json               exact shelf layouts
+results/data/train_*.csv / .json        per-episode training logs
+                                        + hyperparameters/validation
+results/data/eval_*.csv                 per-episode evaluation logs
+results/logs/*.log                      training run console logs
+
+--------------------------------------------------------------------
+VERIFICATION PERFORMED
+--------------------------------------------------------------------
+- 12/12 automated tests pass (including Gymnasium check_env on
+  both warehouse sizes).
+- best_model.keras loads and its Q-values match the NumPy
+  training code exactly.
+- Dashboard verified end-to-end: large mission delivered in
+  12 steps (reward +20, 0 collisions), stress mission and small
+  Q-Learning mission also deliver, no JavaScript errors.
+- Report is exactly 6 pages; analysis 305/400 words.
+- All results generated from raw CSV/JSON, never typed by hand.
+- No lab code reused; all implementations are original.
+====================================================================
